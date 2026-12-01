@@ -14,11 +14,16 @@
             <span class="logo">Le Bestiaire</span>
             <a href="{{ route('accueil') }}">Accueil</a>
             <a href="{{ route('creatures.index') }}">Créatures</a>
-            <a href="/creatures/create">Ajouter</a>
+            <a href="{{ route('creatures.create') }}">Ajouter</a>
         </nav>
     </header>
 
     <main>
+        {{-- Message flash, présent seulement juste après une redirection --}}
+        @if (session('succes'))
+            <div class="alerte alerte-succes">{{ session('succes') }}</div>
+        @endif
+
         {{-- Zone "contenu" remplie par chaque page --}}
         @yield('contenu')
     </main>

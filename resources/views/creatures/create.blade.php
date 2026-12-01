@@ -47,4 +47,12 @@
 
         <div class="champ">
             <label for="description">Description</label>
-            <textarea id="description"
+            <textarea id="description" name="description">{{ old('description') }}</textarea>
+            @error('description')
+                <p class="erreur">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <button class="bouton" type="submit">Ajouter</button>
+    </form>
+@endsection

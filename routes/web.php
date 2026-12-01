@@ -8,4 +8,7 @@ Route::get('/', function () {
 })->name('accueil');
 
 Route::get('/creatures', [CreatureController::class, 'index'])->name('creatures.index');
+// /creatures/create doit être déclarée AVANT /creatures/{creature}
+Route::get('/creatures/create', [CreatureController::class, 'create'])->name('creatures.create');
+Route::post('/creatures', [CreatureController::class, 'store'])->name('creatures.store');
 Route::get('/creatures/{creature}', [CreatureController::class, 'show'])->name('creatures.show');
