@@ -24,16 +24,6 @@
             </tr>
         </table>
 
-        <div class="actions">
-            <a href="{{ route('creatures.index') }}" class="bouton bouton-secondaire">Retour à la liste</a>
-            <a href="{{ route('creatures.edit', $creature) }}" class="bouton">Modifier</a>
-
-            <form method="POST" action="{{ route('creatures.destroy', $creature) }}"
-                  onsubmit="return confirm('Vraiment supprimer cette créature ?')">
-                @csrf
-                @method('DELETE')
-                <button class="bouton bouton-danger" type="submit">Supprimer</button>
-            </form>
-        </div>
+        <a href="{{ route('creatures.index') }}" class="bouton bouton-secondaire">Retour à la liste</a>
     </article>
 @endsection

@@ -1,8 +1,8 @@
-@extends('layouts.app')                 <!-- on fait le lien vers le layout en allant chercher le fichier app.blade.php dans le dossier layouts -->
+@extends('layouts.app')
 
-@section('titre', 'Accueil')                <!-- on indique le titre de la page courante -->
+@section('titre', 'Accueil')
 
-@section('contenu')                       <!-- on affiche le contenu de la page courante (ref à la ligne 21 de app.blade.php) -->
+@section('contenu')
     <h1>Bienvenue dans {{ $titre }} !</h1>
     <p>Le catalogue des créatures fantastiques.</p>
 @endsection

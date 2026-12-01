@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('creatures', function (Blueprint $table) {
             $table->id();
-            $table->string('nom'); // nom de la créature
-            $table->string('type');
-            $table->integer('points_de_vie')->unsigned(); //entier positif
-            $table->integer('attaque')->unsigned();
-            $table->longText('description')->nullable(); // description de la créature, peut être vide
+            $table->string('nom', 50);                    // VARCHAR(50), obligatoire
+            $table->string('type', 20);                   // VARCHAR(20), obligatoire
+            $table->unsignedInteger('points_de_vie');     // entier positif, obligatoire
+            $table->unsignedInteger('attaque');           // entier positif, obligatoire
+            $table->text('description')->nullable();      // texte long, peut rester vide (NULL)
             $table->timestamps();
         });
     }
