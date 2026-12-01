@@ -8,12 +8,22 @@ use Illuminate\Validation\Rule;
 
 class CreatureController extends Controller
 {
-    // GET /creatures
-    public function index()
+    // GET /creatures (paramètres facultatifs : ?type=Feu&recherche=sala)
+    public function index(Request $request)
     {
-        $creatures = Creature::orderBy('nom')->get();
+        $requete = Creature::orderBy('nom');                 // requête préparée, pas encore exécutée
 
-        return view('creatures.index', ['creatures' => $creatures]);
+        if ($request->filled('type')) {                      // paramètre présent ET non vide
+            $requete->where('type', $request->input('type'));
+        }
+
+        if ($request->filled('recherche')) {                 // le nom contient le texte saisi
+            $requete->where('nom', 'like', '%'.$request->input('recherche').'%');
+        }
+
+        $creatures = $requete->get();                        // exécution de la requête
+
+        return view('creatures.index', ['creatures' => $creatures, 'types' => Creature::TYPES]);
     }
 
     // GET /creatures/create
