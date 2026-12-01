@@ -38,6 +38,30 @@ class CreatureController extends Controller
         return view('creatures.show', ['creature' => $creature]);
     }
 
+    // GET /creatures/{creature}/edit
+    public function edit(Creature $creature)
+    {
+        return view('creatures.edit', ['creature' => $creature, 'types' => Creature::TYPES]);
+    }
+
+    // PUT/PATCH /creatures/{creature}
+    public function update(Request $request, Creature $creature)
+    {
+        $creature->update($this->valider($request));
+
+        return redirect()->route('creatures.show', $creature)
+            ->with('succes', "La créature {$creature->nom} a été modifiée !");
+    }
+
+    // DELETE /creatures/{creature}
+    public function destroy(Creature $creature)
+    {
+        $creature->delete();
+
+        return redirect()->route('creatures.index')
+            ->with('succes', "La créature {$creature->nom} a été supprimée.");
+    }
+
     // Règles de validation communes à store() et update()
     private function valider(Request $request): array
     {
