@@ -1,0 +1,207 @@
+/* Le Bestiaire - feuille de style fournie (aucune compilation nécessaire) */
+:root {
+  --fond: #f4f1ea;
+  --carte: #ffffff;
+  --texte: #2b2b2b;
+  --discret: #6b6b6b;
+  --bordure: #ddd6c8;
+  --principal: #5b3f8c;
+  --principal-fonce: #432d69;
+  --danger: #b3261e;
+  --succes: #1e7b34;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+a { color: var(--principal); }
+
+/* En-tête et navigation */
+.entete {
+  background: var(--principal);
+  color: #fff;
+}
+.entete nav {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.8rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+}
+.entete .logo {
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-right: auto;
+}
+.entete a {
+  color: #fff;
+  text-decoration: none;
+}
+.entete a:hover { text-decoration: underline; }
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+h1 { margin-top: 0; }
+
+.pied {
+  text-align: center;
+  color: var(--discret);
+  font-size: 0.85rem;
+  padding: 1rem;
+}
+
+/* Messages */
+.alerte {
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+.alerte-succes {
+  background: #e3f4e7;
+  color: var(--succes);
+  border: 1px solid #b7e0c1;
+}
+.erreur {
+  color: var(--danger);
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0;
+}
+
+/* Grille de cartes */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.carte h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+}
+.carte p { margin: 0.5rem 0; }
+.stats {
+  color: var(--discret);
+  font-size: 0.95rem;
+}
+
+/* Badges de type élémentaire */
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  background: #777;
+}
+.badge-feu { background: #d9480f; }
+.badge-eau { background: #1c7ed6; }
+.badge-terre { background: #8c6d1f; }
+.badge-air { background: #4fa3a5; }
+.badge-foudre { background: #e0a800; color: #2b2b2b; }
+.badge-ombre { background: #3b3050; }
+
+/* Tableau */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--carte);
+  margin: 1rem 0;
+}
+th, td {
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--bordure);
+}
+th {
+  background: #ece6f5;
+  width: 35%;
+}
+
+/* Boutons */
+.bouton {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--principal);
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.bouton:hover { background: var(--principal-fonce); }
+.bouton-secondaire {
+  background: #fff;
+  color: var(--principal);
+  border: 1px solid var(--principal);
+}
+.bouton-secondaire:hover { background: #ece6f5; }
+.bouton-danger { background: var(--danger); }
+.bouton-danger:hover { background: #8c1d17; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.actions form { margin: 0; }
+
+/* Formulaires */
+.formulaire {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 1.2rem;
+  max-width: 560px;
+}
+.champ { margin-bottom: 1rem; }
+.champ label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.champ input,
+.champ select,
+.champ textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+.champ textarea { min-height: 100px; }
+
+/* Barre de filtre (bonus) */
+.filtre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.filtre input,
+.filtre select {
+  padding: 0.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  font: inherit;
+}
